@@ -34,11 +34,13 @@ Exemple:
          "Result: " 11
 """
 
-def sum():
-    # Write here your code
+def sum():  # Sumaremos los números como float para no limitarnos a enteros.
+    first = input("Insert the first number: ")
+    second = input("Insert the second number: ")
+    print(f"Result: {float(first) + float(second)}")
     pass
 
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
-# sum()
+sum()

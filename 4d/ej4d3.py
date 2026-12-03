@@ -52,10 +52,20 @@ Exemple:
 """
 
 def read_and_write():
-    # Write here your code
+    name = str(input("Insert your name:"))
+    if not isinstance(name, str):
+        raise TypeError("Name must be a string!")
+    age = int(input("Insert your age:"))
+    if not isinstance(age, int):
+        raise TypeError("Age must be an integer!")
+    with open('file.txt', 'w') as f:
+        f.write(f"{name}\n{age}")
+    with open('file.txt', 'r') as f:
+        lineas = f.read()
+        print(lineas)
     pass
 
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
-# read_and_write()
+read_and_write()
