@@ -37,12 +37,23 @@ Exemple:
 
 
 def descending_list_iterator(numbers_list):
-    # Write here your code
+    sorted_list = []  # Primero ordenaremos la lista, luego haremos el iterador.
+    first = True  # Para poner el primer número en la lista ordenada.
+    for i in numbers_list:
+        if first == True:  # Ponemos el primer número sea cual sea.
+            sorted_list.append(i)
+            first = False
+        elif i >= sorted_list[0]:  # Números grandes al principio.
+            sorted_list = [i] + sorted_list
+        else: # Números pequeños al final.
+            sorted_list = sorted_list + [i]
+    iterador = iter(sorted_list)  # Finalmente hacemos el iterador.
+    return iterador
     pass
 
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
 
-# numeros = [2, 3, 6, 9, 11, 12, 15, 18]
-# print(list(descending_list_iterator(numeros)))  
+numeros = [2, 3, 6, 9, 11, 12, 15, 18]
+print(list(descending_list_iterator(numeros)))  

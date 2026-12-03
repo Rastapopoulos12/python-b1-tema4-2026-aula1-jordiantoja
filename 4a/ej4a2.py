@@ -44,11 +44,17 @@ Exemple:
 
 
 def count_fruits(fruits_list):
-    # Write here your code
+    tally = {}
+    for i in fruits_list:
+        if i not in tally.keys():
+            tally.update({i: 1})
+        else:
+            tally.update({i: 1 + tally.get(i)})
+    return tally
     pass
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
 
-# fruits = ['apple', 'banana', 'orange', 'apple', 'kiwi', 'banana', 'kiwi', 'kiwi', 'kiwi']
-# print(count_fruits(fruits))
+fruits = ['apple', 'banana', 'orange', 'apple', 'kiwi', 'banana', 'kiwi', 'kiwi', 'kiwi']
+print(count_fruits(fruits))
